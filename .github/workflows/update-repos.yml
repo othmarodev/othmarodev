@@ -1,0 +1,41 @@
+name: Update public repos badge
+
+# Writes repos.json so the README badge does not depend on shields.io calling
+# the unauthenticated GitHub API (which rate-limits and renders "invalid").
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-repos.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count public repos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          n=$(gh api "users/${GITHUB_REPOSITORY_OWNER}" --jq '.public_repos')
+          case "$n" in ''|*[!0-9]*) echo "::error::bad count: $n"; exit 1;; esac
+          jq --arg n "$n" '.message = $n' repos.json > repos.tmp && mv repos.tmp repos.json
+      - name: Commit if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repos.json
+          if git diff --staged --quiet; then
+            echo "repos.json unchanged"
+          else
+            git commit -m "chore(repos): update public repos count to $(jq -r .message repos.json)"
+            git push
+          fi

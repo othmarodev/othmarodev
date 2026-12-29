@@ -141,7 +141,7 @@
 <!-- Live badges — these query GitHub API on every render -->
 <p align="center">
   <a href="https://github.com/othmarodev?tab=followers"><img src="https://img.shields.io/github/followers/othmarodev?label=Followers&style=for-the-badge&color=00F5FF&labelColor=000814" alt="Followers" /></a>
-  <a href="https://github.com/othmarodev?tab=repositories"><img src="https://img.shields.io/badge/dynamic/json?label=Public%20repos&style=for-the-badge&color=FCD34D&labelColor=000814&query=%24.public_repos&url=https%3A%2F%2Fapi.github.com%2Fusers%2Fothmarodev" alt="Public repos" /></a>
+  <a href="https://github.com/othmarodev?tab=repositories"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fothmarodev%2Fothmarodev%2Fmain%2Frepos.json&cacheSeconds=300&v=1" alt="Public repos" /></a>
   <a href="https://github.com/othmarodev/othmarodev/commits/main"><img src="https://img.shields.io/github/last-commit/othmarodev/othmarodev?label=Last%20update&style=for-the-badge&color=FF006E&labelColor=000814" alt="Last commit" /></a>
 </p>
 
